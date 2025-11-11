@@ -36,3 +36,12 @@ author = "agent"
 [[workflows.workflow.tasks]]
 task = "packager.installForLanguage"
 args = "nodejs"
+
+[rules]
+
+[rules.formatter]
+
+[rules.formatter.fileExtensions]
+
+[rules.formatter.fileExtensions.".tsx"]
+id = "module:web/languageServer:typescript-language-server"
