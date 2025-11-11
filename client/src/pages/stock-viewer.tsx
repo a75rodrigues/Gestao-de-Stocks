@@ -69,7 +69,7 @@ export default function StockViewer() {
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (suggestionsRef.current && !suggestionsRef.current.contains(event.target as Node) &&
-          searchInputRef.current && !searchInputRef.current.contains(event.target as Node)) {
+        searchInputRef.current && !searchInputRef.current.contains(event.target as Node)) {
         setShowSuggestions(false);
       }
     };
@@ -115,7 +115,7 @@ export default function StockViewer() {
   const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    
+
     setPendingFile(file);
     setShowPasswordModal(true);
     e.target.value = '';
@@ -123,7 +123,7 @@ export default function StockViewer() {
 
   const processFileUpload = async () => {
     const uploadPassword = import.meta.env.VITE_UPLOAD_PASSWORD || 'admin123';
-    
+
     if (password !== uploadPassword) {
       alert('Senha incorreta!');
       setPassword('');
@@ -143,7 +143,7 @@ export default function StockViewer() {
     reader.onload = async (event) => {
       try {
         if (!event.target?.result) return;
-        
+
         const data = new Uint8Array(event.target.result as ArrayBuffer);
         const workbook = XLSX.read(data, { type: 'array' });
         const worksheet = workbook.Sheets[workbook.SheetNames[0]];
@@ -199,7 +199,7 @@ export default function StockViewer() {
   };
 
   const getStatusColor = (status: StockStatus): string => {
-    switch(status) {
+    switch (status) {
       case 'empty': return 'bg-gray-100 text-gray-800';
       case 'critical': return 'bg-red-100 text-red-800';
       case 'warning': return 'bg-orange-100 text-orange-800';
@@ -250,7 +250,7 @@ export default function StockViewer() {
               <Package className="w-4 h-4" />
               <h1 className="text-sm font-bold whitespace-nowrap">Gestão Stocks</h1>
             </div>
-            
+
             <div className="flex items-center gap-2 flex-shrink min-w-0">
               <span className="text-xs font-bold whitespace-nowrap">{filteredProducts.length}/{products.length}</span>
               {lastUpdate && (
@@ -259,7 +259,7 @@ export default function StockViewer() {
                 </span>
               )}
             </div>
-            
+
             <div className="flex items-center gap-2">
               <button
                 onClick={() => setShowSearch(!showSearch)}
@@ -268,13 +268,13 @@ export default function StockViewer() {
               >
                 <Search className="w-4 h-4" />
               </button>
-              
+
               <label className="bg-white text-blue-600 py-1 px-3 rounded text-xs font-semibold cursor-pointer active:bg-gray-100 transition whitespace-nowrap">
                 <Upload className="w-3 h-3 inline mr-1" />
                 Excel
-                <input 
-                  type="file" 
-                  accept=".xlsx,.xls" 
+                <input
+                  type="file"
+                  accept=".xlsx,.xls"
                   onChange={handleFileUpload}
                   className="hidden"
                   data-testid="input-file-upload"
@@ -316,9 +316,9 @@ export default function StockViewer() {
                 >
                   <X className="w-4 h-4" />
                 </button>
-                
+
                 {showSuggestions && suggestions.length > 0 && (
-                  <div 
+                  <div
                     ref={suggestionsRef}
                     className="absolute top-full left-0 right-0 mt-1 bg-white rounded-lg shadow-xl max-h-96 overflow-y-auto z-50"
                     data-testid="list-suggestions"
@@ -358,7 +358,7 @@ export default function StockViewer() {
               const totalStatus = getStockStatus(totalStock, totalIdeal);
 
               return (
-                <div 
+                <div
                   key={`product-${idx}`}
                   id={`product-${product.codigo}`}
                   className="bg-white rounded-lg shadow-md overflow-hidden cursor-pointer active:shadow-lg transition mb-4"
@@ -392,7 +392,7 @@ export default function StockViewer() {
                         const stock = product.stocks[wh.code];
                         const ideal = product.ideais[wh.code];
                         const status = getStockStatus(stock, ideal);
-                        
+
                         return (
                           <div key={wh.code} className="text-center">
                             <div className="text-xs font-semibold text-gray-600 mb-0.5">{wh.name}</div>
@@ -406,7 +406,7 @@ export default function StockViewer() {
                         );
                       })}
                     </div>
-                    
+
                     <div className="grid grid-cols-3 gap-1.5 mt-2">
                       <div className="bg-blue-50 p-1.5 rounded text-center border border-blue-200">
                         <div className="text-xs text-gray-600">PC Pend.</div>
@@ -441,12 +441,12 @@ export default function StockViewer() {
       )}
 
       {selectedProduct && (
-        <div 
+        <div
           className="fixed inset-0 bg-black bg-opacity-50 z-40 flex items-end sm:items-center justify-center p-0 sm:p-4"
           onClick={() => setSelectedProduct(null)}
           data-testid="modal-product-details"
         >
-          <div 
+          <div
             className="bg-white w-full sm:max-w-2xl sm:rounded-lg overflow-y-auto"
             style={{ maxHeight: '90vh' }}
             onClick={(e) => e.stopPropagation()}
@@ -496,7 +496,7 @@ export default function StockViewer() {
                     const stock = selectedProduct.stocks[wh.code];
                     const ideal = selectedProduct.ideais[wh.code];
                     const status = getStockStatus(stock, ideal);
-                    
+
                     return (
                       <div key={wh.code} className={`p-3 rounded-lg ${getStatusColor(status)}`}>
                         <div className="flex justify-between items-center">
@@ -541,7 +541,7 @@ export default function StockViewer() {
       )}
 
       {showPasswordModal && (
-        <div 
+        <div
           className="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4"
           onClick={() => {
             setShowPasswordModal(false);
@@ -550,7 +550,7 @@ export default function StockViewer() {
           }}
           data-testid="modal-password"
         >
-          <div 
+          <div
             className="bg-white rounded-lg p-6 max-w-sm w-full"
             onClick={(e) => e.stopPropagation()}
           >
